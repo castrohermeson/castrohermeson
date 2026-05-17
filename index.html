@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Comercial de Niquelândia – Goiás</title>
+  <style>
+    :root {
+      --green:  #2d6a4f;
+      --gold:   #c9a227;
+      --light:  #f4f1e8;
+      --white:  #ffffff;
+      --dark:   #1a1a2e;
+      --gray:   #6b7280;
+      --shadow: 0 4px 16px rgba(0,0,0,.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    header {
+      background: linear-gradient(135deg, var(--green) 0%, #1b4332 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 64px 24px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    header .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    header h1 span { color: var(--gold); }
+    header p {
+      font-size: 1.1rem;
+      opacity: .85;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0;
+      list-style: none;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    nav a {
+      display: block;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: .9rem;
+      transition: color .2s, background .2s;
+    }
+    nav a:hover { color: var(--green); background: #f0fdf4; }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    section { margin-bottom: 64px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 28px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .section-title .icon { font-size: 1.8rem; }
+
+    /* ── CARDS GRID ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.16); }
+
+    .card-header {
+      background: var(--green);
+      color: var(--white);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-header .cat-icon { font-size: 1.5rem; }
+    .card-header h3 { font-size: 1.05rem; font-weight: 700; }
+
+    .card-body { padding: 20px; }
+    .card-body ul { list-style: none; padding: 0; }
+    .card-body li {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: .92rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-body li:last-child { border-bottom: none; }
+    .card-body li::before { content: '•'; color: var(--gold); font-weight: bold; flex-shrink: 0; margin-top: 1px; }
+
+    .card-body .biz-name { font-weight: 600; }
+    .card-body .biz-info { color: var(--gray); font-size: .82rem; margin-top: 2px; }
+
+    /* ── INFO GRID ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .info-box {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .info-box .num { font-size: 2rem; font-weight: 800; color: var(--green); }
+    .info-box .label { font-size: .85rem; color: var(--gray); margin-top: 4px; }
+
+    /* ── HIGHLIGHT BANNER ── */
+    .highlight {
+      background: linear-gradient(135deg, var(--green), #40916c);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+    .highlight .hl-text h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .highlight .hl-text p { opacity: .9; font-size: .95rem; }
+    .highlight .hl-list { list-style: none; padding: 0; }
+    .highlight .hl-list li { padding: 4px 0; display: flex; align-items: center; gap: 8px; }
+    .highlight .hl-list li::before { content: '✓'; color: var(--gold); font-weight: bold; }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    thead { background: var(--green); color: var(--white); }
+    th, td { padding: 14px 18px; text-align: left; font-size: .9rem; }
+    tbody tr:nth-child(even) { background: #f9fafb; }
+    tbody tr:hover { background: #f0fdf4; }
+
+    /* ── TIPS ── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .tip {
+      background: var(--white);
+      border-left: 5px solid var(--gold);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .tip h4 { font-size: 1rem; color: var(--green); margin-bottom: 8px; }
+    .tip p { font-size: .88rem; color: #374151; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #9ca3af;
+      text-align: center;
+      padding: 32px 24px;
+      font-size: .85rem;
+    }
+    footer strong { color: var(--gold); }
+
+    @media (max-width: 600px) {
+      header { padding: 40px 16px 32px; }
+      .section-title { font-size: 1.3rem; }
+      .highlight { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+<header>
+  <div class="badge">Guia Comercial Oficial</div>
+  <h1>Bem-vindo a <span>Niquelândia</span></h1>
+  <p>Seu guia completo de comércio, serviços e oportunidades de negócios na Capital do Níquel de Goiás</p>
+</header>
+
+<!-- ══════════════════════════════ NAV ══════════════════════════════ -->
+<nav>
+  <ul>
+    <li><a href="#cidade">A Cidade</a></li>
+    <li><a href="#comercio">Comércio</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#alimentacao">Alimentação</a></li>
+    <li><a href="#turismo">Turismo</a></li>
+    <li><a href="#industria">Indústria</a></li>
+    <li><a href="#oportunidades">Oportunidades</a></li>
+    <li><a href="#dicas">Dicas</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════ MAIN ══════════════════════════════ -->
+<main>
+
+  <!-- CIDADE -->
+  <section id="cidade">
+    <h2 class="section-title"><span class="icon">🏙️</span> Niquelândia em Números</h2>
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="num">~47 mil</div>
+        <div class="label">Habitantes (estimativa IBGE)</div>
+      </div>
+      <div class="info-box">
+        <div class="num">9.996 km²</div>
+        <div class="label">Área territorial</div>
+      </div>
+      <div class="info-box">
+        <div class="num">~340 m</div>
+        <div class="label">Altitude acima do nível do mar</div>
+      </div>
+      <div class="info-box">
+        <div class="num">1736</div>
+        <div class="label">Ano de fundação</div>
+      </div>
+    </div>
+
+    <br />
+    <div class="highlight">
+      <div class="hl-text">
+        <h3>A Capital do Níquel</h3>
+        <p>Niquelândia é um dos maiores produtores de níquel do Brasil, abrigando a mina da Anglo American, e também é banhada pelo Lago de Serra da Mesa — o maior lago artificial do país em volume d'água.</p>
+      </div>
+      <ul class="hl-list">
+        <li>Maior lago artificial do Brasil (Serra da Mesa)</li>
+        <li>Mineração de níquel de escala mundial</li>
+        <li>Agronegócio forte (soja, milho, pecuária)</li>
+        <li>Turismo de aventura e ecoturismo</li>
+        <li>Distância de Brasília: ~320 km</li>
+        <li>Distância de Goiânia: ~370 km</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COMÉRCIO -->
+  <section id="comercio">
+    <h2 class="section-title"><span class="icon">🛒</span> Comércio Varejista</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">👗</span>
+          <h3>Moda & Vestuário</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Lojas de roupas e calçados</span><span class="biz-info">Concentradas na Av. Goiás e Rua Coronel Hermínio</span></span></li>
+            <li><span><span class="biz-name">Boutiques femininas</span><span class="biz-info">Moda adulto e infantil no centro comercial</span></span></li>
+            <li><span><span class="biz-name">Lojas de calçados</span><span class="biz-info">Varejo de calçados esportivos e sociais</span></span></li>
+            <li><span><span class="biz-name">Brechós e moda circular</span><span class="biz-info">Segmento em crescimento na cidade</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🛍️</span>
+          <h3>Mercados & Supermercados</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Supermercados de médio porte</span><span class="biz-info">Abastecimento completo para a população</span></span></li>
+            <li><span><span class="biz-name">Mercearias e mercadinhos</span><span class="biz-info">Distribuídos pelos bairros</span></span></li>
+            <li><span><span class="biz-name">Feiras livres</span><span class="biz-info">Produtos frescos, sábados pela manhã</span></span></li>
+            <li><span><span class="biz-name">Atacarejos regionais</span><span class="biz-info">Compras em maior volume</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🏠</span>
+          <h3>Materiais de Construção</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Lojas de materiais de construção</span><span class="biz-info">Crescimento constante com expansão da cidade</span></span></li>
+            <li><span><span class="biz-name">Madeireiras</span><span class="biz-info">Madeira e acabamentos para construção</span></span></li>
+            <li><span><span class="biz-name">Lojas de ferragens</span><span class="biz-info">Ferramentas e utilidades para obras</span></span></li>
+            <li><span><span class="biz-name">Tintas e acabamentos</span><span class="biz-info">Materiais de pintura e decoração</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">💊</span>
+          <h3>Farmácias & Saúde</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Farmácias locais e redes</span><span class="biz-info">Presentes no centro e bairros</span></span></li>
+            <li><span><span class="biz-name">Óticas</span><span class="biz-info">Óculos, lentes e exames de vista</span></span></li>
+            <li><span><span class="biz-name">Lojas de produtos naturais</span><span class="biz-info">Suplementos, ervas e alimentos orgânicos</span></span></li>
+            <li><span><span class="biz-name">Pet shops</span><span class="biz-info">Produtos e cuidados para animais de estimação</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">📱</span>
+          <h3>Eletrônicos & Tecnologia</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Lojas de celulares e acessórios</span><span class="biz-info">Venda e manutenção de smartphones</span></span></li>
+            <li><span><span class="biz-name">Assistências técnicas</span><span class="biz-info">Computadores, tablets e eletrodomésticos</span></span></li>
+            <li><span><span class="biz-name">Papelarias</span><span class="biz-info">Material escolar e de escritório</span></span></li>
+            <li><span><span class="biz-name">Lojas de informática</span><span class="biz-info">Periféricos e serviços digitais</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🚗</span>
+          <h3>Automóveis & Peças</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Concessionárias e revendas</span><span class="biz-info">Veículos novos e usados</span></span></li>
+            <li><span><span class="biz-name">Autopeças</span><span class="biz-info">Peças e acessórios automotivos</span></span></li>
+            <li><span><span class="biz-name">Borracharias</span><span class="biz-info">Troca e recapagem de pneus</span></span></li>
+            <li><span><span class="biz-name">Postos de gasolina</span><span class="biz-info">Abastecimento na GO-237 e centro</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <h2 class="section-title"><span class="icon">🔧</span> Serviços</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🏥</span>
+          <h3>Saúde & Bem-estar</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Clínicas médicas e consultórios</span><span class="biz-info">Clínico geral, pediatria, ginecologia e mais</span></span></li>
+            <li><span><span class="biz-name">Laboratórios de análises</span><span class="biz-info">Exames clínicos e de imagem</span></span></li>
+            <li><span><span class="biz-name">Clínicas odontológicas</span><span class="biz-info">Dentistas credenciados e planos de saúde</span></span></li>
+            <li><span><span class="biz-name">Academias de ginástica</span><span class="biz-info">Musculação, funcional e aulas coletivas</span></span></li>
+            <li><span><span class="biz-name">Salões de beleza e barbearias</span><span class="biz-info">Corte, coloração, estética e barba</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">📚</span>
+          <h3>Educação</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Escolas particulares</span><span class="biz-info">Educação infantil ao ensino médio</span></span></li>
+            <li><span><span class="biz-name">Cursos profissionalizantes</span><span class="biz-info">Informática, idiomas, cursos técnicos</span></span></li>
+            <li><span><span class="biz-name">Reforço escolar e cursinhos</span><span class="biz-info">Preparatório para ENEM e vestibulares</span></span></li>
+            <li><span><span class="biz-name">Faculdades EAD (polos)</span><span class="biz-info">Ensino superior a distância com polo local</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">💼</span>
+          <h3>Serviços Profissionais</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Escritórios de contabilidade</span><span class="biz-info">Abertura de empresa, BPO financeiro, fiscal</span></span></li>
+            <li><span><span class="biz-name">Advogados e escritórios jurídicos</span><span class="biz-info">Direito civil, trabalhista e empresarial</span></span></li>
+            <li><span><span class="biz-name">Imobiliárias</span><span class="biz-info">Compra, venda e locação de imóveis</span></span></li>
+            <li><span><span class="biz-name">Agências de publicidade</span><span class="biz-info">Marketing digital e comunicação visual</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🏗️</span>
+          <h3>Construção Civil</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Construtoras locais</span><span class="biz-info">Obras residenciais e comerciais</span></span></li>
+            <li><span><span class="biz-name">Arquitetos e engenheiros</span><span class="biz-info">Projetos e acompanhamento de obras</span></span></li>
+            <li><span><span class="biz-name">Empreiteiras</span><span class="biz-info">Mão de obra para construção e reforma</span></span></li>
+            <li><span><span class="biz-name">Paisagismo e jardinagem</span><span class="biz-info">Projetos e manutenção de áreas externas</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ALIMENTAÇÃO -->
+  <section id="alimentacao">
+    <h2 class="section-title"><span class="icon">🍽️</span> Gastronomia & Alimentação</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🥩</span>
+          <h3>Restaurantes & Churrascarias</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Churrascarias goianas</span><span class="biz-info">Carne de qualidade, almoço e jantar</span></span></li>
+            <li><span><span class="biz-name">Restaurantes por quilo</span><span class="biz-info">Self-service variado, opção de almoço rápido</span></span></li>
+            <li><span><span class="biz-name">Lanchonetes e hamburguerias</span><span class="biz-info">Fast food artesanal e redes regionais</span></span></li>
+            <li><span><span class="biz-name">Pizzarias</span><span class="biz-info">Delivery e consumo no local</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">☕</span>
+          <h3>Cafés & Padarias</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Padarias artesanais</span><span class="biz-info">Pães, bolos e café da manhã completo</span></span></li>
+            <li><span><span class="biz-name">Cafeterias</span><span class="biz-info">Café especial, lanches e confeitaria</span></span></li>
+            <li><span><span class="biz-name">Sorveterias</span><span class="biz-info">Sorvetes artesanais e açaí</span></span></li>
+            <li><span><span class="biz-name">Docerias e confeitarias</span><span class="biz-info">Bolos, doces e salgados para eventos</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🐟</span>
+          <h3>Gastronomia do Lago</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Restaurantes às margens do lago</span><span class="biz-info">Peixe fresco do Lago de Serra da Mesa</span></span></li>
+            <li><span><span class="biz-name">Quiosques e bares à beira d'água</span><span class="biz-info">Petiscos, cervejas e vista para o lago</span></span></li>
+            <li><span><span class="biz-name">Pesque-pague</span><span class="biz-info">Pesca esportiva com preparo do peixe</span></span></li>
+            <li><span><span class="biz-name">Peixarias</span><span class="biz-info">Peixe fresco para compra in natura</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TURISMO -->
+  <section id="turismo">
+    <h2 class="section-title"><span class="icon">🌊</span> Turismo & Lazer</h2>
+
+    <div class="highlight" style="margin-bottom: 28px;">
+      <div class="hl-text">
+        <h3>Lago de Serra da Mesa</h3>
+        <p>Com mais de 1.784 km² de espelho d'água, o Lago de Serra da Mesa é o maior lago artificial do Brasil em volume. Atrai turistas de todo o país para pesca esportiva, esportes náuticos, mergulho e ecoturismo.</p>
+      </div>
+      <ul class="hl-list">
+        <li>Pesca esportiva de tucunaré, dourado e pintado</li>
+        <li>Kitesurf, wakeboard e esqui aquático</li>
+        <li>Passeios de lancha e barco</li>
+        <li>Mergulho nas antigas cidades submersas</li>
+        <li>Camping e ecoturismo</li>
+      </ul>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🏨</span>
+          <h3>Hospedagem</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Hotéis e pousadas na cidade</span><span class="biz-info">Estrutura para hóspedes corporativos e turistas</span></span></li>
+            <li><span><span class="biz-name">Pousadas à beira do lago</span><span class="biz-info">Chalés e quartos com vista para o lago</span></span></li>
+            <li><span><span class="biz-name">Aluguel de temporada</span><span class="biz-info">Casas e chalés para grupos e famílias</span></span></li>
+            <li><span><span class="biz-name">Campings estruturados</span><span class="biz-info">Área para barracas com infraestrutura</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">⛵</span>
+          <h3>Esportes Náuticos & Aventura</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Marinas e ancoradouros</span><span class="biz-info">Atracação de barcos e lanchas</span></span></li>
+            <li><span><span class="biz-name">Aluguel de barcos e jet-skis</span><span class="biz-info">Locação por hora ou dia</span></span></li>
+            <li><span><span class="biz-name">Escolas de kitesurf</span><span class="biz-info">Aulas para iniciantes e avançados</span></span></li>
+            <li><span><span class="biz-name">Guias de pesca</span><span class="biz-info">Pesca esportiva com guias locais</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🌿</span>
+          <h3>Ecoturismo & Natureza</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span><span class="biz-name">Trilhas no Cerrado</span><span class="biz-info">Vegetação nativa e fauna do bioma Cerrado</span></span></li>
+            <li><span><span class="biz-name">Cachoeiras regionais</span><span class="biz-info">Quedas d'água nas proximidades da cidade</span></span></li>
+            <li><span><span class="biz-name">Observação de aves</span><span class="biz-info">Birdwatching no Cerrado e margem do lago</span></span></li>
+            <li><span><span class="biz-name">Fazendas para visitação</span><span class="biz-info">Turismo rural e agronegócio</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INDÚSTRIA -->
+  <section id="industria">
+    <h2 class="section-title"><span class="icon">⚙️</span> Indústria & Agronegócio</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Setor</th>
+            <th>Destaque</th>
+            <th>Impacto Regional</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mineração de Níquel</strong></td>
+            <td>Anglo American – Codemin (mina de Niquelândia)</td>
+            <td>Principal empregador formal; referência internacional</td>
+          </tr>
+          <tr>
+            <td><strong>Agropecuária</strong></td>
+            <td>Pecuária de corte e soja em expansão</td>
+            <td>Geração de renda e empregos no campo</td>
+          </tr>
+          <tr>
+            <td><strong>Piscicultura</strong></td>
+            <td>Tanques rede no Lago de Serra da Mesa</td>
+            <td>Abastecimento local e exportação regional</td>
+          </tr>
+          <tr>
+            <td><strong>Energia Hidrelétrica</strong></td>
+            <td>UHE Serra da Mesa (Furnas)</td>
+            <td>Geração de energia para todo o Brasil</td>
+          </tr>
+          <tr>
+            <td><strong>Comércio de Insumos</strong></td>
+            <td>Agropecuárias e revendas agrícolas</td>
+            <td>Suporte ao produtor rural da região</td>
+          </tr>
+          <tr>
+            <td><strong>Construção Civil</strong></td>
+            <td>Crescimento urbano contínuo</td>
+            <td>Absorção de mão de obra local</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- OPORTUNIDADES -->
+  <section id="oportunidades">
+    <h2 class="section-title"><span class="icon">💡</span> Oportunidades de Negócios</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🎣</span>
+          <h3>Turismo Náutico</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span>Estrutura ainda em crescimento para o potencial do lago</span></li>
+            <li><span>Demanda por marinas modernas e hotéis boutique</span></li>
+            <li><span>Mercado de equipamentos para pesca e esportes aquáticos</span></li>
+            <li><span>Aplicativos e plataformas de reserva locais</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🌾</span>
+          <h3>Agronegócio</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span>Processamento e beneficiamento de grãos</span></li>
+            <li><span>Frigoríficos e processamento de carne</span></li>
+            <li><span>Logística e armazenagem rural</span></li>
+            <li><span>Tecnologia agrícola (drones, sensores)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🏥</span>
+          <h3>Saúde & Bem-estar</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span>Clínicas especializadas (cardiologia, ortopedia)</span></li>
+            <li><span>Centro de reabilitação e fisioterapia</span></li>
+            <li><span>Clínicas estéticas e spa</span></li>
+            <li><span>Psicologia e saúde mental</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">💻</span>
+          <h3>Tecnologia & Serviços Digitais</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span>Prestação de serviços de TI para empresas locais</span></li>
+            <li><span>E-commerce e marketplaces regionais</span></li>
+            <li><span>Marketing digital para pequenos negócios</span></li>
+            <li><span>Conexão de fibra óptica e Internet para o interior</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🎓</span>
+          <h3>Educação</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span>Faculdade presencial com cursos técnicos e superiores</span></li>
+            <li><span>Cursos de qualificação para a área de mineração</span></li>
+            <li><span>Escolas bilíngues e de idiomas</span></li>
+            <li><span>Plataformas EdTech voltadas ao interior</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="cat-icon">🏗️</span>
+          <h3>Imóveis & Infraestrutura</h3>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li><span>Loteamentos e condomínios residenciais</span></li>
+            <li><span>Imóveis à beira do lago para turismo e moradia</span></li>
+            <li><span>Galpões logísticos e comerciais</span></li>
+            <li><span>Revitalização do centro histórico</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DICAS -->
+  <section id="dicas">
+    <h2 class="section-title"><span class="icon">📋</span> Dicas para Empreender em Niquelândia</h2>
+    <div class="tips-grid">
+      <div class="tip">
+        <h4>Registre sua Empresa</h4>
+        <p>Formalize seu negócio na Junta Comercial de Goiás (JUCEG) como MEI, ME ou LTDA. A Prefeitura de Niquelândia oferece orientação no setor de atendimento ao empreendedor.</p>
+      </div>
+      <div class="tip">
+        <h4>Aproveite o SEBRAE Goiás</h4>
+        <p>O SEBRAE-GO oferece cursos, consultorias e programas de aceleração para micro e pequenas empresas. Presencial em Porangatu ou on-line para Niquelândia.</p>
+      </div>
+      <div class="tip">
+        <h4>Fique de Olho nas Licitações</h4>
+        <p>A Prefeitura, a Anglo American e a Furnas abrem licitações regularmente. Cadastre-se no portal de compras e fique atento a editais de fornecimento e serviços.</p>
+      </div>
+      <div class="tip">
+        <h4>Use as Redes Sociais</h4>
+        <p>A maioria dos moradores busca serviços e produtos pelo Instagram e grupos de WhatsApp locais. Invista em perfis ativos e avaliações positivas no Google Meu Negócio.</p>
+      </div>
+      <div class="tip">
+        <h4>Networking Local</h4>
+        <p>Participe da CDL (Câmara de Dirigentes Lojistas) e da ACNI (Associação Comercial de Niquelândia) para fazer contatos, ter voz política e acessar benefícios.</p>
+      </div>
+      <div class="tip">
+        <h4>Temporada Turística</h4>
+        <p>O pico do turismo no lago é de junho a setembro (seca). Planeje estoque, contratações temporárias e promoções com antecedência para aproveitar o fluxo de visitantes.</p>
+      </div>
+      <div class="tip">
+        <h4>Microcrédito e Financiamento</h4>
+        <p>O BNDES, Caixa Econômica e Banco do Brasil têm linhas de crédito para pequenos negócios. O Goiás Fomento também apoia MPEs goianas com taxas acessíveis.</p>
+      </div>
+      <div class="tip">
+        <h4>Valorize o Produto Local</h4>
+        <p>Produtos do Cerrado, peixe do lago e artesanato regional têm apelo turístico e gastronômico. Explore a identidade niquelândiense como diferencial competitivo.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+<footer>
+  <p><strong>Guia Comercial de Niquelândia – Goiás</strong></p>
+  <p style="margin-top: 8px;">Este guia é de caráter informativo e educativo. As informações podem ser atualizadas conforme o crescimento da cidade.</p>
+  <p style="margin-top: 8px; color: #6b7280; font-size: .8rem;">Niquelândia · Goiás · Brasil &nbsp;|&nbsp; Atualizado em 2026</p>
+</footer>
+
+</body>
+</html>
